@@ -1,0 +1,16 @@
+name: VAMC SMS Gateway
+
+on:
+  repository_dispatch:
+    types: [trigger_sms]
+
+jobs:
+  send-otp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send OTP via Fast2SMS
+        run: |
+          curl -X POST "https://www.fast2sms.com/dev/bulkV2" \
+            -H "authorization: veUjCRwEKfVGZb1kOH8WnT20pdM3FqarzJI5htS6yuNsBLXQx9JpL0ZX8fBgy2DWcAh9PNTGIoF5lzjO" \
+            -H "Content-Type: application/json" \
+            -d "{\"variables_values\": \"${{ github.event.client_payload.otp }}\", \"route\": \"otp\", \"numbers\": \"${{ github.event.client_payload.phone }}\"}"
